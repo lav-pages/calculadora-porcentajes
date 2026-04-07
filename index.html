@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Porcentajes</title>
+    <meta
+      name="description"
+      content="Calcula porcentajes en segundos: A% de X, qué porcentaje representa A de X y sumar/restar porcentaje."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card">
+        <header class="header">
+          <h1>Calculadora de Porcentajes</h1>
+          <p>Elige un modo, ingresa valores y obtén el resultado al instante.</p>
+        </header>
+
+        <form id="percentage-form" novalidate>
+          <div class="field">
+            <label for="mode">Modo de cálculo</label>
+            <select id="mode" name="mode">
+              <option value="porcentaje_de_x">¿Cuánto es A% de X?</option>
+              <option value="a_de_x_en_porcentaje">¿Qué % representa A de X?</option>
+              <option value="x_mas_porcentaje">Sumar A% a X</option>
+              <option value="x_menos_porcentaje">Restar A% a X</option>
+            </select>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <label id="percent-label" for="percentage">Porcentaje (A)</label>
+              <input
+                id="percentage"
+                name="percentage"
+                type="text"
+                inputmode="decimal"
+                placeholder="Ej. 15"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label id="base-label" for="base-value">Valor base (X)</label>
+              <input
+                id="base-value"
+                name="base-value"
+                type="text"
+                inputmode="decimal"
+                placeholder="Ej. 200"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Calcular</button>
+            <button type="button" id="copy-btn" class="secondary">Copiar resultado</button>
+            <button type="button" id="clear-btn" class="secondary">Limpiar</button>
+          </div>
+        </form>
+
+        <p id="error-message" class="error" role="alert" aria-live="polite"></p>
+
+        <section class="result" aria-live="polite">
+          <article class="metric">
+            <h2>Resultado</h2>
+            <p id="result-value">0</p>
+          </article>
+          <article class="formula">
+            <h2>Fórmula aplicada</h2>
+            <p id="formula-value">Aún no hay cálculo.</p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
